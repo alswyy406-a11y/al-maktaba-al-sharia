@@ -1,0 +1,16 @@
+name = "al-maktaba-al-sharia"
+compatibility_date = "2026-12-24"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "al-maktaba-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BOOKS"
+bucket_name = "al-maktaba-books"
+
+[vars]
+APP_ENV = "production"

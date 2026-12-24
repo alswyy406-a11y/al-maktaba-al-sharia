@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="المكتبة الشرعية الرقمية: منصة للقراءة والبحث والتوثيق والتحقيق.">
+<title>المكتبة الشرعية الرقمية</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><span class="mark">۞</span><span><b>المكتبة الشرعية الرقمية</b><small>منصة للقراءة والبحث والتحقيق</small></span></a>
+  <div class="top-actions"><span class="status"><i></i> موقع معرفي مفتوح</span><button class="outline" id="adminToggle">دخول الإدارة</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-title">القائمة الرئيسية</div>
+  <button class="nav active" data-view="home">⌂ <span>الرئيسية</span></button>
+  <button class="nav" data-view="library">▤ <span>مكتبة الكتب</span></button>
+  <button class="nav" data-view="search">⌕ <span>البحث في المصادر</span></button>
+  <button class="nav" data-view="assistant">✧ <span>المساعد الشرعي الذكي</span></button>
+  <button class="nav" data-view="quran">۞ <span>المصحف والفوائد</span></button>
+  <button class="nav" data-view="research">✎ <span>مكتب البحث والتأليف</span></button>
+  <button class="nav" data-view="manuscripts">▧ <span>تحقيق المخطوطات</span></button>
+  <button class="nav" data-view="reading">◷ <span>متابعة القراءة</span></button>
+  <button class="nav" data-view="authors">♙ <span>العلماء والمؤلفون</span></button>
+  <div class="side-note">المصادر تُضاف وتُفهرس بعد رفعها. لا تُعرض إجابات شرعية مولدة قبل ربطها بمراجع موثقة.</div>
+</aside>
+<main>
+<section class="view active" id="home">
+  <div class="hero">
+    <div class="eyebrow">بوابتك إلى العلم الشرعي</div>
+    <h1>اقرأ، وابحث، ووثّق علمك في مكان واحد</h1>
+    <p>مكتبة رقمية مستقلة تجمع مصادر العلوم الشرعية وأدوات البحث والتحقيق، مع عناية بالتوثيق والإحالات.</p>
+    <form id="heroSearch" class="searchbar"><input id="heroQuery" placeholder="ابحث في عناوين الكتب ونصوصها..." aria-label="عبارة البحث"><button>ابحث الآن</button></form>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>الكتب المفهرسة</small><strong id="bookCount">—</strong></div>
+    <div class="stat"><small>صفحات النصوص</small><strong id="pageCount">—</strong></div>
+    <div class="stat"><small>أقسام علمية</small><strong>8</strong></div>
+  </div>
+  <div class="section-head"><div><h2>تصفح العلوم الشرعية</h2><p>اختر المجال للوصول إلى مصادره</p></div></div>
+  <div class="category-grid">
+    <button data-category="القرآن وعلومه">📖 <b>القرآن وعلومه</b><small>التفسير وعلوم القرآن</small></button>
+    <button data-category="الحديث وعلومه">📜 <b>الحديث وعلومه</b><small>المتون والشروح والمصطلح</small></button>
+    <button data-category="الفقه وأصوله">⚖️ <b>الفقه وأصوله</b><small>المذاهب والفقه المقارن</small></button>
+    <button data-category="العقيدة">☼ <b>العقيدة</b><small>المتون والشروح</small></button>
+    <button data-category="السيرة والتاريخ">🏛 <b>السيرة والتاريخ</b><small>السيرة والتاريخ الإسلامي</small></button>
+    <button data-category="اللغة العربية">✒ <b>اللغة العربية</b><small>النحو والصرف والبلاغة</small></button>
+  </div>
+  <div class="section-head"><div><h2>أحدث الكتب المضافة</h2><p>تظهر الكتب بعد رفعها إلى المكتبة</p></div><button class="text-btn" data-go="library">عرض الكل ←</button></div>
+  <div id="latestBooks" class="book-grid empty">لم تُضف كتب بعد. ستظهر الكتب هنا بعد رفعها من لوحة الإدارة.</div>
+</section>
+<section class="view" id="library">
+  <div class="page-title"><div><h1>مكتبة الكتب</h1><p>تصفح الكتب بحسب العنوان والمؤلف والتصنيف.</p></div></div>
+  <div class="filters"><input id="bookFilter" placeholder="ابحث عن كتاب أو مؤلف"><select id="categoryFilter"><option value="">كل التصنيفات</option><option>القرآن وعلومه</option><option>الحديث وعلومه</option><option>الفقه وأصوله</option><option>العقيدة</option><option>السيرة والتاريخ</option><option>اللغة العربية</option></select></div>
+  <div id="allBooks" class="book-grid empty">جارٍ تحميل الكتب…</div>
+</section>
+<section class="view" id="search">
+  <div class="page-title"><div><h1>البحث في المصادر</h1><p>ابحث في النصوص المفهرسة، مع إظهار الكتاب ورقم الصفحة.</p></div></div>
+  <form id="searchForm" class="search-panel"><input id="query" placeholder="اكتب عبارة أو مصطلحًا للبحث داخل الكتب"><button>بحث في المكتبة</button></form>
+  <div id="searchMeta" class="muted"></div><div id="results"></div>
+</section>
+<section class="view" id="assistant">
+  <div class="page-title"><div><h1>المساعد الشرعي الذكي</h1><p>مخطط ليجيب اعتمادًا على نصوص الكتب مع ذكر الإحالات.</p></div></div>
+  <div class="notice"><b>المساعد غير مفعّل بعد.</b> لن نعرض فتوى أو إجابة مولّدة قبل ربط نموذج ذكاء اصطناعي بمصادر المكتبة، والتحقق من الإحالات والاقتباسات. لن نختلق مراجع أو أرقام صفحات.</div>
+  <div class="panel"><label>سؤالك البحثي</label><textarea id="assistantQuestion" placeholder="اكتب السؤال الذي تريد البحث عنه…"></textarea><button class="primary" disabled>سيُفعّل بعد ربط محرك الذكاء الاصطناعي</button></div>
+</section>
+<section class="view" id="quran">
+  <div class="page-title"><div><h1>المصحف الشريف والفوائد</h1><p>مساحة لتجميع الفوائد العلمية وربطها بمصادرها.</p></div></div>
+  <div class="panel"><h2>دفتر الفوائد</h2><label>عنوان الفائدة</label><input id="noteTitle" placeholder="عنوان الفائدة"><label>النص</label><textarea id="noteBody" placeholder="اكتب الفائدة…"></textarea><label>المصدر والتوثيق</label><input id="noteSource" placeholder="الكتاب، المؤلف، الجزء، الصفحة"><button class="primary" id="saveNote">حفظ الفائدة على هذا الجهاز</button><div id="notes"></div></div>
+  <div class="notice">سيُربط نص المصحف بالرسم العثماني والتفاسير المعتمدة في مرحلة إدخال مصادر موثقة ومرخّصة.</div>
+</section>
+<section class="view" id="research">
+  <div class="page-title"><div><h1>مكتب البحث والتأليف</h1><p>مساحة لإعداد المسودات وتنظيم العمل العلمي.</p></div></div>
+  <div class="panel"><label>عنوان البحث</label><input id="researchTitle" placeholder="عنوان البحث"><label>مسودة البحث</label><textarea id="researchBody" class="large" placeholder="ابدأ كتابة البحث…"></textarea><button class="primary" id="downloadResearch">تنزيل المسودة TXT</button></div>
+</section>
+<section class="view" id="manuscripts">
+  <div class="page-title"><div><h1>تحقيق المخطوطات</h1><p>مقارنة أولية بين نصين لمساعدة المحقق.</p></div></div>
+  <div class="two"><div class="panel"><label>النسخة (أ)</label><textarea id="msA" class="large"></textarea></div><div class="panel"><label>النسخة (ب)</label><textarea id="msB" class="large"></textarea></div></div>
+  <button class="primary" id="compare">مقارنة النصين</button><div id="compareResult"></div><div class="notice">المقارنة الآلية مساعدة أولية ولا تغني عن مراجعة صور الأصول وقرار المحقق.</div>
+</section>
+<section class="view" id="reading">
+  <div class="page-title"><div><h1>متابعة القراءة</h1><p>سجّل تقدمك وأهدافك القرائية على هذا الجهاز.</p></div></div>
+  <div class="panel"><label>الكتاب</label><input id="readingBook" placeholder="اسم الكتاب"><div class="two"><div><label>الصفحة الحالية</label><input id="readingPage" type="number" min="1" value="1"></div><div><label>هدف الصفحات اليومي</label><input id="readingGoal" type="number" min="1" value="10"></div></div><button class="primary" id="saveReading">حفظ التقدم</button><div id="readingStatus"></div></div>
+</section>
+<section class="view" id="authors">
+  <div class="page-title"><div><h1>العلماء والمؤلفون</h1><p>سيُبنى فهرس التراجم والبيانات الببليوغرافية من مصادر موثوقة.</p></div></div>
+  <div class="notice">لم تتم إضافة قاعدة تراجم بعد؛ لن نضع بيانات غير موثقة في الفهرس.</div>
+</section>
+</main>
+</div>
+<div id="adminModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeAdmin">×</button><h2>لوحة إضافة الكتب</h2><p>هذه لوحة إدارة أولية محمية برمز إدارة تضبطه أنت في إعدادات Cloudflare.</p><label>رمز الإدارة</label><input id="adminToken" type="password" autocomplete="off" placeholder="أدخل رمز الإدارة"><label>ملف الكتاب (PDF / EPUB / TXT)</label><input id="bookFile" type="file" accept=".pdf,.epub,.txt"><label>عنوان الكتاب</label><input id="bookTitle" placeholder="عنوان الكتاب"><label>المؤلف</label><input id="bookAuthor" placeholder="اسم المؤلف"><label>التصنيف</label><select id="bookCategory"><option>القرآن وعلومه</option><option>الحديث وعلومه</option><option>الفقه وأصوله</option><option>العقيدة</option><option>السيرة والتاريخ</option><option>اللغة العربية</option><option>أخرى</option></select><button class="primary full" id="uploadBook">رفع الكتاب</button><div id="uploadStatus" class="muted"></div><small>في هذا الإصدار: تُحفظ الملفات في R2، ويُفهرس النص تلقائيًا لملفات TXT. PDF وEPUB يُحفظان بانتظار إضافة محلّل النصوص وOCR.</small></div></div>
+<footer>المكتبة الشرعية الرقمية · منصة ويب مستقلة · العلم يوثّق بمصادره</footer>
+<script src="/app.js"></script>
+</body></html>

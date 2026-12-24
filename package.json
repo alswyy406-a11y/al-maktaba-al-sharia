@@ -1,0 +1,13 @@
+{
+  "name": "al-maktaba-al-sharia",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public",
+    "db:local": "wrangler d1 migrations apply al-maktaba-db --local",
+    "db:remote": "wrangler d1 migrations apply al-maktaba-db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
